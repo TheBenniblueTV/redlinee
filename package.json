@@ -1,0 +1,16 @@
+{
+  "name": "redline-download-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Download website for the Redline Performance Center (Vercel + Vercel Blob)",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

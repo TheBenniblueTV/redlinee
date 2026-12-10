@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redline – Version hochladen</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.png" alt=""><b>Redline <span>Racing</span> Sim</b></a>
+      <nav><a href="/">← Zur Download-Seite</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- login -->
+    <div class="panel" id="login-view">
+      <div class="kicker">Admin</div>
+      <h1>Anmelden</h1>
+      <p class="lead">Mit dem Admin-Passwort der Download-Seite.</p>
+      <div class="card">
+        <div id="login-msg" class="msg err" hidden></div>
+        <form id="login-form">
+          <input type="text" name="username" value="admin" autocomplete="username" hidden>
+          <div class="field"><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" required></div>
+          <button class="btn btn-primary" type="submit" id="login-btn">Anmelden</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- upload -->
+    <div class="panel" id="admin-view" hidden>
+      <div class="row">
+        <div class="kicker">Admin</div>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" id="logout">Abmelden</button>
+      </div>
+      <h1>Neue Version hochladen</h1>
+      <p class="lead">Die Datei wird im Vercel-Speicher abgelegt und erscheint nach etwa einer Minute auf der Download-Seite. Die höchste Versionsnummer wird automatisch als „Aktuell“ angeboten.</p>
+
+      <div class="card">
+        <div class="storage">
+          <div class="row"><b>Speicher</b><span class="spacer"></span><span id="storage-text">…</span></div>
+          <div class="progress"><div id="storage-bar"></div></div>
+          <div class="hint">Gratis-Tarif: 1 GB Speicher und 10 GB Downloads pro Monat. Alte Versionen löschen, um Platz zu schaffen.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div id="up-msg" class="msg" hidden></div>
+        <form id="up-form">
+          <div class="field">
+            <label for="kind">Produkt</label>
+            <select id="kind"></select>
+          </div>
+          <div class="field">
+            <label for="ver">Versionsnummer</label>
+            <input id="ver" type="text" placeholder="1.0.0" required pattern="[vV]?\d{1,4}\.\d{1,4}\.\d{1,4}(-[0-9A-Za-z.]{1,20})?">
+            <div class="hint">Format 1.2.0 · Vorabversionen mit Zusatz, z. B. 1.2.0-beta (werden nicht als „Aktuell“ angeboten).</div>
+          </div>
+          <div class="field">
+            <label for="notes">Was ist neu? (optional)</label>
+            <textarea id="notes" placeholder="- Neue Race-Calendar-Ansicht&#10;- Fehler beim Login behoben"></textarea>
+            <div class="hint">Zeilen mit „- “ am Anfang werden als Liste angezeigt.</div>
+          </div>
+          <div class="field">
+            <label>Datei</label>
+            <div class="drop" id="drop" tabindex="0" role="button">
+              <b id="file-name">Datei hierher ziehen oder klicken</b>
+              <span id="file-info">.exe, .msi oder .zip · max. 900 MB</span>
+            </div>
+            <input id="file" type="file" accept=".exe,.msi,.zip" hidden>
+          </div>
+          <div id="prog" hidden>
+            <div class="progress"><div id="bar"></div></div>
+            <div class="hint" id="prog-text"></div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" type="submit" id="up-btn">Hochladen &amp; veröffentlichen</button>
+            <button class="btn" type="button" id="cancel" hidden>Abbrechen</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="lists"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© Redline Racing Sim</span><a href="/">Download-Seite</a></div>
+  </footer>
+
+  <script type="module" src="/assets/admin.js?v=4"></script>
+</body>
+</html>
